@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students | Admin Panel</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f8fb;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #f9fdfb;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #2e8b57, #3ca86b);
+      color: white;
+      padding: 30px 20px;
+      flex-shrink: 0;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 22px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .table-container {
+      padding: 30px;
+      background: #f9fdfb;
+      flex: 1;
+    }
+
+    .table-container h2 {
+      text-align: center;
+      color: #2e8b57;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 auto;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #2e8b57;
+      color: white;
+      font-size: 18px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f3f8f4;
+    }
+
+    tr:hover {
+      background-color: #e8f5ea;
+    }
+
+    .btn {
+      background-color: #2e8b57;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: #246b45;
+      transform: scale(1.05);
+    }
+
+    .btn-delete {
+      background-color: #e74c3c;
+    }
+
+    .btn-delete:hover {
+      background-color: #c0392b;
+    }
+
+    @media (max-width: 800px) {
+      .admin-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        text-align: center;
+      }
+
+      table {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="admin-container">
+    <aside class="sidebar">
+      <h2>Admin Panel</h2>
+      <ul>
+        <li><a href="admin-dashboard.html">Dashboard</a></li>
+        <li><a href="manage-students.html" class="active">Manage Students</a></li>
+        <li><a href="manage-notices.html">Manage Notices</a></li>
+        <li><a href="manage-gallery.html">Manage Gallery</a></li>
+        <li><a href="#" onclick="confirmLogout(event, 'index.html')">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="table-container">
+      <h2>Student Records</h2>
+
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Class</th>
+          <th>Roll No</th>
+          <th>Action</th>
+        </tr>
+
+        <tr>
+          <td>1</td>
+          <td>Preet Vora</td>
+          <td>10th A</td>
+          <td>25</td>
+          <td>
+            <a href="#" class="btn">Edit</a>
+            <a href="#" class="btn btn-delete" onclick="confirmDelete(event)">Delete</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td>Jeet Joshi</td>
+          <td>9th B</td>
+          <td>17</td>
+          <td>
+            <a href="#" class="btn">Edit</a>
+            <a href="#" class="btn btn-delete" onclick="confirmDelete(event)">Delete</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>3</td>
+          <td>Tapan Raval</td>
+          <td>10th A</td>
+          <td>47</td>
+          <td>
+            <a href="#" class="btn">Edit</a>
+            <a href="#" class="btn btn-delete" onclick="confirmDelete(event)">Delete</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>4</td>
+          <td>Jaidev Patel</td>
+          <td>9th B</td>
+          <td>12</td>
+          <td>
+            <a href="#" class="btn">Edit</a>
+            <a href="#" class="btn btn-delete" onclick="confirmDelete(event)">Delete</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>5</td>
+          <td>Aum Chavda</td>
+          <td>2nd C</td>
+          <td>31</td>
+          <td>
+            <a href="#" class="btn">Edit</a>
+            <a href="#" class="btn btn-delete" onclick="confirmDelete(event)">Delete</a>
+          </td>
+        </tr>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    function confirmLogout(e, url) {
+      e.preventDefault();
+      if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "/School%20Website/index.html";
+      }
+    }
+
+    function confirmDelete(e) {
+      e.preventDefault();
+      if (confirm("Are you sure you want to delete this record?")) {
+        alert("Record deleted successfully.");
+      }
+    }
+  </script>
+
+</body>
+</html>
